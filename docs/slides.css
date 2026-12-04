@@ -86,6 +86,83 @@ body {
   font: 400 9cqw / 1.1 "Linux Libertine", Georgia, serif;
 }
 
+/* 感谢页顶部的红色页眉：高度和颜色与第 1 页相同；标志的大小、间距和编号字号照电子海报页眉。 */
+.thanks-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5.6cqw;
+  display: flex;
+  /* 三组一样高，编号都贴在各组顶上，和电子海报相同。 */
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.85cqw;
+  padding: 0.5cqw 2cqw 0.45cqw;
+  background: var(--sfu-header-red);
+  color: #fff;
+}
+
+.thanks-logo-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4cqw;
+  padding: 0.35cqw 0 0 0.65cqw;
+  flex: none;
+}
+
+.thanks-logo-index {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 400 0.7cqw / 1 "Linux Biolinum", Arial, sans-serif;
+}
+
+.thanks-logo-group img {
+  display: block;
+  flex: none;
+}
+
+/* SFU 标志文件自带红色底块，只露出右下角的 "SFU" 字样，和电子海报相同。 */
+.thanks-sfu-wrap {
+  position: relative;
+  width: 6.25cqw;
+  height: 3.41cqw;
+  flex: none;
+  overflow: hidden;
+}
+
+.thanks-sfu-wrap img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10.9cqw;
+  height: auto;
+}
+
+.thanks-gruvi-logo {
+  width: 6.3cqw;
+  height: auto;
+}
+
+.thanks-shanghaitech-logo {
+  width: 13cqw;
+  height: auto;
+}
+
+.thanks-augmenta-logo {
+  width: 12cqw;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.coauthor-list sup {
+  font-size: 0.62em;
+  line-height: 0;
+  vertical-align: super;
+}
+
 .coauthor-list {
   display: flex;
   gap: 4cqw;

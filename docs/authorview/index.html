@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Author view · SymTRELLIS</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background: #141414;
+      color: #f1eeea;
+      font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    header {
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid #3a3a3a;
+      color: #96cd79;
+      font-size: 1.6rem;
+    }
+
+    main {
+      padding: 2rem;
+      overflow-y: auto;
+      font-size: 2.4rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header id="page-label">等待主幻灯片……</header>
+  <main id="script-text">请在同一个浏览器里打开主幻灯片。主幻灯片换页时，这里会显示对应那一页的稿子。</main>
+
+  <script src="./scripts.js"></script>
+  <script>
+    const pageLabel = document.getElementById("page-label");
+    const scriptText = document.getElementById("script-text");
+
+    function showPage(pageNumber, pageCount) {
+      pageLabel.textContent = `第 ${pageNumber} / ${pageCount} 页`;
+      scriptText.textContent = window.AUTHOR_SCRIPTS?.[pageNumber] ?? "（这一页还没有稿子）";
+      scriptText.scrollTop = 0;
+    }
+
+    // 主幻灯片每次换页都在这个频道里广播页码；这个页面的网址固定不变，只换显示的文字。
+    const channel = new BroadcastChannel("symtrellis-slides");
+    channel.addEventListener("message", (event) => {
+      if (event.data?.type === "page") showPage(event.data.pageNumber, event.data.pageCount);
+    });
+    // 刚打开时主幻灯片可能已经翻到中间某一页，所以先问一次当前页码。
+    channel.postMessage({ type: "request-page" });
+  </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SymTRELLIS: Symmetry-Enforced Voxel Latents for 3D Generation</title>
-    <link rel="stylesheet" href="./slides.css?v=coauthors">
+    <link rel="stylesheet" href="./slides.css?v=thanks-header-2">
     <script type="importmap">
       { "imports": { "three": "./vendor/three/build/three.module.min.js" } }
     </script>
@@ -74,7 +74,7 @@
     <section class="slide flow-matching-slide" aria-label="Slide 8" hidden>
       <h2 class="slide-heading">Latent space velocity symmetrization.</h2>
       <video class="flow-matching-video" data-source="./assets/videos/flow-matching-spinning-top.mp4"
-             preload="auto" playsinline muted aria-label="流匹配中的速度对称化动画"></video>
+             preload="auto" playsinline muted loop aria-label="流匹配中的速度对称化动画"></video>
       <template data-animation-step data-play-flow-matching></template>
     </section>
 
@@ -176,15 +176,39 @@
       </div>
     </section>
 
+    <section class="slide" aria-label="Summary" hidden>
+      <h2 class="slide-heading">Summary</h2>
+      <ul class="training-list">
+        <li>SymTRELLIS symmetrize in the latent space, not on the mesh space.</li>
+        <li>Spatial-Transform Latent Mapper for latent space rotation.</li>
+      </ul>
+    </section>
+
     <section class="slide closing-slide" aria-label="Slide 19" hidden>
+      <!-- 和第 1 页同样的红色页眉；三组单位标志和编号照电子海报的页眉。 -->
+      <header class="thanks-header">
+        <div class="thanks-logo-group">
+          <span class="thanks-logo-index">1</span>
+          <div class="thanks-sfu-wrap"><img src="./assets/images/SFU_block_colour_rgb.svg" alt="SFU"></div>
+          <img class="thanks-gruvi-logo" src="./assets/images/gruvi-mark-white.svg" alt="GrUVi">
+        </div>
+        <div class="thanks-logo-group">
+          <span class="thanks-logo-index">2</span>
+          <img class="thanks-shanghaitech-logo" src="./assets/images/shanghaitech-logo-white.svg" alt="ShanghaiTech University">
+        </div>
+        <div class="thanks-logo-group">
+          <span class="thanks-logo-index">3</span>
+          <img class="thanks-augmenta-logo" src="./assets/images/augmenta-logo.svg" alt="Augmenta">
+        </div>
+      </header>
       <h2>Thanks!</h2>
-      <!-- 头像按论文作者次序排列，照片取自各人主页。 -->
+      <!-- 头像按论文作者次序排列，照片取自各人主页；上标是单位编号，和电子海报相同。 -->
       <ul class="coauthor-list">
-        <li><img src="./assets/images/coauthors/qimin-chen.jpg" alt="Qimin Chen 的头像"><span>Qimin Chen</span></li>
-        <li><img src="./assets/images/coauthors/qinchan-li.jpg" alt="Qinchan Li 的头像"><span>Qinchan Li</span></li>
-        <li><img src="./assets/images/coauthors/mingrui-zhao.jpg" alt="Mingrui Zhao 的头像"><span>Mingrui Zhao</span></li>
-        <li><img src="./assets/images/coauthors/kai-wang.jpg" alt="Kai Wang 的头像"><span>Kai Wang</span></li>
-        <li><img src="./assets/images/coauthors/hao-zhang.jpg" alt="Hao Zhang 的头像"><span>Hao Zhang</span></li>
+        <li><img src="./assets/images/coauthors/qimin-chen.jpg" alt="Qimin Chen 的头像"><span>Qimin Chen<sup>1</sup></span></li>
+        <li><img src="./assets/images/coauthors/qinchan-li.jpg" alt="Qinchan Li 的头像"><span>Qinchan Li<sup>1</sup></span></li>
+        <li><img src="./assets/images/coauthors/mingrui-zhao.jpg" alt="Mingrui Zhao 的头像"><span>Mingrui Zhao<sup>1</sup></span></li>
+        <li><img src="./assets/images/coauthors/kai-wang.jpg" alt="Kai Wang 的头像"><span>Kai Wang<sup>1,2</sup></span></li>
+        <li><img src="./assets/images/coauthors/hao-zhang.jpg" alt="Hao Zhang 的头像"><span>Hao Zhang<sup>1,3</sup></span></li>
       </ul>
     </section>
 
@@ -215,6 +239,20 @@
       }
 
       let currentState = firstStateFromUrl();
+
+      // 同一浏览器里打开的 authorview 页面（演讲者看的稿子页）靠这个频道知道现在是第几页。
+      // 主幻灯片每次显示新状态都广播一次页码；authorview 刚打开时会来问一次当前页码。
+      const authorChannel = "BroadcastChannel" in window ? new BroadcastChannel("symtrellis-slides") : null;
+      function announcePage() {
+        authorChannel?.postMessage({
+          type: "page",
+          pageNumber: states[currentState].slide.pageNumber,
+          pageCount: slides.length,
+        });
+      }
+      authorChannel?.addEventListener("message", (event) => {
+        if (event.data?.type === "request-page") announcePage();
+      });
 
       const comparison = document.querySelector(".video-comparison");
       const comparisonVideos = Array.from(comparison.querySelectorAll("video"));
@@ -613,6 +651,7 @@
         updateDragonComparison(slide.element);
         updateMapperIntro(slide.element === mapperIntroSlide, slide.element === mapperIntroSlide ? stepCount : 0);
         updateFlowMatchingVideo(slide.element === flowMatchingSlide && !flowMatchingStep.hidden);
+        announcePage();
       }
 
       showState(states[currentState]);
