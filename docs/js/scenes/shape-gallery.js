@@ -38,34 +38,40 @@ async function loadModel(loader, entry) {
   return { geometry, material, fold: entry.fold, topView: false };
 }
 
-export async function createShapeGallery(canvas, { outlinePixels = 0.82 } = {}) {
+// variants 决定显示哪几行，每一行是一种模型来源；默认上一行原版 TRELLIS.2，下一行 SymTRELLIS。
+// renderOutlines 决定是否画黄色和蓝色的旋转前后轮廓线；默认画。
+export async function createShapeGallery(canvas, {
+  outlinePixels = 0.82, variants = ["vanilla", "symtrellis"], renderOutlines = true,
+} = {}) {
   const response = await fetch(new URL("manifest.json?v=compressed-pbr-final", assets));
   if (!response.ok) throw new Error(`对比模型参数读取失败：${response.status}`);
   const { models } = await response.json();
   const loader = new GLTFLoader();
-  const upper = [];
-  const lower = [];
+  const rows = variants.map(() => []);
 
-  // 每次加载同一组的两份完整模型，减少同时加载网格的内存开销。
+  // 每次只加载同一组（同一列）的模型，减少同时加载网格的内存开销。
   for (const example of examples) {
-    const vanilla = models.find((model) => model.example === example && model.variant === "vanilla");
-    const symmetric = models.find((model) => model.example === example && model.variant === "symtrellis");
-    if (!vanilla || !symmetric) throw new Error(`缺少对比模型：${example}`);
-    const pair = await Promise.all([loadModel(loader, vanilla), loadModel(loader, symmetric)]);
+    const entries = variants.map((variant) =>
+      models.find((model) => model.example === example && model.variant === variant)
+    );
+    if (entries.some((entry) => !entry)) throw new Error(`缺少对比模型：${example}`);
+    const column = await Promise.all(entries.map((entry) => loadModel(loader, entry)));
 
     // 同一列使用共同的取景范围，整个旋转过程中保持等比例和固定旋转中心。
-    const radius = Math.max(...pair.map(({ geometry }) =>
+    const radius = Math.max(...column.map(({ geometry }) =>
       geometry.boundingSphere.center.length() + geometry.boundingSphere.radius
     ));
-    pair.forEach((model) => { model.fittingRadius = radius; });
-    upper.push(pair[0]);
-    lower.push(pair[1]);
+    column.forEach((model, row) => {
+      model.fittingRadius = radius;
+      rows[row].push(model);
+    });
   }
 
   return createRotatingComparison(canvas, {
     columns: examples.length,
-    rows: 2,
+    rows: variants.length,
     outlinePixels,
-    items: [...upper, ...lower],
+    renderOutlines,
+    items: rows.flat(),
   });
 }

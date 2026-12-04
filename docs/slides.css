@@ -74,13 +74,43 @@ body {
   pointer-events: none;
 }
 
+/* 感谢页：标题和下面一排头像作为一组，在页面里上下居中，所以标题比原来靠上。 */
 .closing-slide {
   place-items: center;
+  align-content: center;
+  row-gap: 4cqw;
 }
 
 .closing-slide h2 {
   margin: 0;
   font: 400 9cqw / 1.1 "Linux Libertine", Georgia, serif;
+}
+
+.coauthor-list {
+  display: flex;
+  gap: 4cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coauthor-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqw;
+  font: 400 1.9cqw / 1.2 "Linux Biolinum", Arial, sans-serif;
+}
+
+/* 每张照片已经裁成方形、人脸居中、头的大小相近；这里切成圆形并加粗绿框，
+   绿色和 Mapper 那一页方法名的绿色相同。 */
+.coauthor-list img {
+  display: block;
+  width: 13cqw;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 0.5cqw solid #96cd79;
+  border-radius: 50%;
 }
 
 .centered-question {
@@ -223,6 +253,23 @@ body {
   cursor: grabbing;
 }
 
+/* 第 2 页一行四格。每格和第 5 页每格一样大（宽 91.9 / 4，高 24.225），
+   在标题下方的区域（上 8.2，下 5.8）里上下居中、左右居中。 */
+.reconstruction-gallery-views {
+  position: absolute;
+  top: 17.2cqw;
+  left: 4.05cqw;
+  display: block;
+  width: 91.9cqw;
+  height: 24.225cqw;
+  cursor: grab;
+  touch-action: none;
+}
+
+.reconstruction-gallery-views:active {
+  cursor: grabbing;
+}
+
 .visuals-gallery-views {
   position: absolute;
   inset: 8.2cqw 2cqw 5.8cqw;
@@ -320,12 +367,14 @@ body {
   cursor: grabbing;
 }
 
+/* 第 6 页左右两格：标题有两行，下沿约在 11.25；画布放在 12 到说明文字上方（下 10）之间，
+   宽度是高度的两倍，每格正方形，左右居中。 */
 .sector-gear-view {
   position: absolute;
-  inset: 1.5cqw 20cqw 10cqw;
+  inset: 12cqw 15.75cqw 10cqw;
   display: block;
-  width: 60cqw;
-  height: calc(100% - 11.5cqw);
+  width: 68.5cqw;
+  height: calc(100% - 22cqw);
   cursor: grab;
   touch-action: none;
 }
@@ -412,6 +461,13 @@ body {
   z-index: 1;
 }
 
+/* 视频铺满整页，标题盖在视频上方。标题比其他页往上移 1.6，
+   和视频里 "Flow Matching" 字样隔开。 */
+.flow-matching-slide .slide-heading {
+  top: 1.6cqw;
+  z-index: 1;
+}
+
 .trellis-pipeline-step {
   position: absolute;
   inset: 0;
@@ -428,7 +484,35 @@ body {
   to { opacity: 1; }
 }
 
-.trellis-pipeline-step svg {
+/* 屏幕左侧的两条要点，字号和第 10 页列表相同，上下居中。 */
+.latent-question-list {
+  position: absolute;
+  top: 50%;
+  left: 8cqw;
+  width: 50cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  margin: 0;
+  padding-left: 2.2cqw;
+  transform: translateY(-50%);
+  font: 400 3cqw / 1.2 "Linux Biolinum", Arial, sans-serif;
+}
+
+.latent-question-list > li {
+  padding-left: 0.5cqw;
+}
+
+/* 屏幕右侧的两个潜变量图，和原来流程图一样的上下位置，没有淡入动画。 */
+.latent-examples {
+  position: absolute;
+  inset: 0;
+  transform: translateY(0.9cqw);
+  pointer-events: none;
+}
+
+.trellis-pipeline-step svg,
+.latent-examples svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -706,6 +790,12 @@ body {
 
 .training-list ul li + li {
   margin-top: 0.6cqw;
+}
+
+/* 加粗的绿色文字，颜色和 Mapper 那一页方法名的绿色（--mapper-green）相同。 */
+.mapper-green-text {
+  color: #96cd79;
+  font-weight: 700;
 }
 
 .training-inline-math {

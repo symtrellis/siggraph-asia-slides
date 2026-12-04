@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SymTRELLIS: Symmetry-Enforced Voxel Latents for 3D Generation</title>
-    <link rel="stylesheet" href="./slides.css?v=multi-symmetry">
+    <link rel="stylesheet" href="./slides.css?v=coauthors">
     <script type="importmap">
       { "imports": { "three": "./vendor/three/build/three.module.min.js" } }
     </script>
@@ -28,7 +28,8 @@
     </main>
 
     <section class="slide" aria-label="Slide 2" hidden>
-      <h2 class="centered-question">What is the difference between the two spinning tops?</h2>
+      <h2 class="slide-heading">TRELLIS.2 is fantastic in reconstruction.</h2>
+      <canvas class="reconstruction-gallery-views" aria-label="四个 TRELLIS.2 模型按各自对称阶旋转"></canvas>
     </section>
 
     <section class="slide" aria-label="Slide 3" hidden>
@@ -65,28 +66,13 @@
     </section>
 
     <section class="slide" aria-label="Slide 6" hidden>
-      <canvas class="sector-gear-view" aria-label="齿轮 Sector Replication 结果"></canvas>
+      <h2 class="slide-heading">Mesh space symmetrization via post-processing might not be a good idea.</h2>
+      <canvas class="sector-gear-view" aria-label="左侧原版 TRELLIS.2 齿轮，右侧扇区复制后的齿轮，两者同时旋转"></canvas>
       <p class="sector-gear-caption">Sometimes, it is even impossible to segment and choose a valid sector to replicate...</p>
     </section>
 
-    <section class="slide" aria-label="Slide 7" hidden>
-      <h2 class="slide-heading">How we solve it?</h2>
-      <div class="density-star-demo">
-        <div class="density-star-copies" aria-hidden="true">
-          <img class="density-star density-star-copy" src="./assets/images/density-star.png" width="768" height="768" alt="">
-          <img class="density-star density-star-copy" src="./assets/images/density-star.png" width="768" height="768" alt="">
-          <img class="density-star density-star-copy" src="./assets/images/density-star.png" width="768" height="768" alt="">
-          <img class="density-star density-star-copy" src="./assets/images/density-star.png" width="768" height="768" alt="">
-          <img class="density-star density-star-copy" src="./assets/images/density-star.png" width="768" height="768" alt="">
-        </div>
-        <img class="density-star density-star-source" src="./assets/images/density-star.png" width="768" height="768" alt="不完全对称的粉红色五角星点云">
-      </div>
-      <img class="density-star-equation" src="./assets/images/group-average.svg"
-           alt="I_sym = 1/|𝒢| Σ_(g∈𝒢) g ⋅ I">
-      <template data-animation-step data-symmetrize-star></template>
-    </section>
-
     <section class="slide flow-matching-slide" aria-label="Slide 8" hidden>
+      <h2 class="slide-heading">Latent space velocity symmetrization.</h2>
       <video class="flow-matching-video" data-source="./assets/videos/flow-matching-spinning-top.mp4"
              preload="auto" playsinline muted aria-label="流匹配中的速度对称化动画"></video>
       <template data-animation-step data-play-flow-matching></template>
@@ -94,76 +80,21 @@
 
     <section class="slide" aria-label="Slide 9" hidden>
       <h2 class="slide-heading">But wait, how do we rotate a latent?</h2>
-      <div class="trellis-pipeline-step" data-animation-step hidden>
-        <svg viewBox="0 0 1920 1080" aria-label="Random noise">
-          <use href="./assets/images/trellis-pipeline.svg#random-noise" x="186" y="170" width="268" height="268"/>
-          <text x="320" y="480">Random noise 16³</text>
-        </svg>
-      </div>
-      <div class="trellis-pipeline-step" data-animation-step hidden>
-        <svg viewBox="0 0 1920 1080" aria-label="Sparse structure latent">
-          <g class="trellis-connector" transform="translate(500 304)">
-            <text x="140" y="-24">Flow gen</text>
-            <path d="M0 0H280 M259 -11L280 0L259 11"/>
-          </g>
-          <use href="./assets/images/trellis-pipeline.svg#structure-latent" x="826" y="170" width="268" height="268"/>
-          <text x="960" y="480">Sparse structure latent</text>
-          <text class="trellis-dimension" x="960" y="522">8 dim</text>
-        </svg>
-      </div>
-      <div class="trellis-pipeline-step" data-animation-step hidden>
-        <svg viewBox="0 0 1920 1080" aria-label="Active voxel">
-          <g class="trellis-connector" transform="translate(1140 304)">
-            <text x="140" y="-24">Decode</text>
-            <path d="M0 0H280 M259 -11L280 0L259 11"/>
-          </g>
-          <use href="./assets/images/trellis-pipeline.svg#active-voxel" x="1466" y="170" width="268" height="268"/>
-          <text x="1600" y="480">Active voxel 64³</text>
-        </svg>
-      </div>
-      <div class="trellis-pipeline-step" data-animation-step hidden>
-        <svg viewBox="0 0 1920 1080" aria-label="Sparse random noise">
-          <use href="./assets/images/trellis-pipeline.svg#sparse-noise" x="186" y="570" width="268" height="268"/>
-          <text x="320" y="880">Sparse random noise 64³</text>
-        </svg>
-      </div>
-      <div class="trellis-pipeline-step" data-animation-step hidden>
-        <svg viewBox="0 0 1920 1080" aria-label="Shape latent">
-          <g class="trellis-connector" transform="translate(500 704)">
-            <text x="140" y="-24">Flow gen</text>
-            <path d="M0 0H280 M259 -11L280 0L259 11"/>
-          </g>
-          <use href="./assets/images/trellis-pipeline.svg#shape-latent" x="826" y="570" width="268" height="268"/>
-          <text x="960" y="880">Shape latent 64³</text>
-          <text class="trellis-dimension" x="960" y="922">32 dim</text>
-        </svg>
-      </div>
-      <div class="trellis-pipeline-step" data-animation-step hidden>
-        <svg viewBox="0 0 1920 1080" aria-label="O-voxel feature">
-          <g class="trellis-connector" transform="translate(1140 704)">
-            <text x="140" y="-24">Decode</text>
-            <path d="M0 0H280 M259 -11L280 0L259 11"/>
-          </g>
-          <use href="./assets/images/trellis-pipeline.svg#ovoxel-feature" x="1466" y="570" width="268" height="268"/>
-          <text x="1600" y="880">O-voxel feature 1024³</text>
-        </svg>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Slide 10" hidden>
-      <h2 class="slide-heading">But wait, how do we rotate a latent?</h2>
-      <ul class="latent-rotation-list">
-        <li>Scalar, <img class="latent-rotation-formula" src="./assets/images/scalar-rotation-rule.svg" alt="X_rot = X">
-          <ul><li>Air pressure, voltage</li></ul>
-        </li>
-        <li>Vector, <img class="latent-rotation-formula" src="./assets/images/vector-rotation-rule.svg" alt="X_rot = RX">
-          <ul><li>Velocity, angular momentum</li></ul>
-        </li>
-        <li>Tensor, <img class="latent-rotation-formula" src="./assets/images/tensor-rotation-rule.svg" alt="X_rot = RXR transpose">
-          <ul><li>Stress tensor, electromagnetic field</li></ul>
-        </li>
+      <ul class="latent-question-list">
+        <li>Mesh: verts @ R</li>
+        <li>Latent of high dim: ???</li>
       </ul>
-      <p class="latent-rotation-conclusion">We don't know the transformation law for latents!</p>
+      <!-- 两个潜变量图和说明文字与原来流程图中间一列相同，只整体移到屏幕右侧，没有动画。 -->
+      <div class="latent-examples">
+        <svg viewBox="0 0 1920 1080" aria-label="Sparse structure latent 与 Shape latent">
+          <use href="./assets/images/trellis-pipeline.svg#structure-latent" x="1306" y="170" width="268" height="268"/>
+          <text x="1440" y="480">Sparse structure latent</text>
+          <text class="trellis-dimension" x="1440" y="522">8 dim</text>
+          <use href="./assets/images/trellis-pipeline.svg#shape-latent" x="1306" y="570" width="268" height="268"/>
+          <text x="1440" y="880">Shape latent 64³</text>
+          <text class="trellis-dimension" x="1440" y="922">32 dim</text>
+        </svg>
+      </div>
     </section>
 
     <section class="slide" aria-label="Slide 11" hidden>
@@ -179,23 +110,6 @@
           <span>Shape latent</span>
         </div>
         <canvas class="dragon-comparison-views" aria-label="龙模型原始姿态、旋转姿态和最近邻比较"></canvas>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Slide 12" hidden>
-      <h2 class="slide-heading">And our solution is ...</h2>
-      <ul class="solution-rotation-list">
-        <li><span>Scalar,</span><img class="latent-rotation-formula" src="./assets/images/scalar-rotation-aligned.svg" alt="X_rot = X"></li>
-        <li><span>Vector,</span><img class="latent-rotation-formula" src="./assets/images/vector-rotation-aligned.svg" alt="X_rot = RX"></li>
-        <li><span>Tensor,</span><img class="latent-rotation-formula" src="./assets/images/tensor-rotation-aligned.svg" alt="X_rot = RXR transpose"></li>
-      </ul>
-      <div class="solution-variable-highlights" data-animation-step hidden aria-hidden="true">
-        <div class="solution-rotated-frame"></div>
-        <div class="solution-original-frame"></div>
-      </div>
-      <div class="solution-linear-assumption" data-animation-step hidden>
-        <p>We can assume that for structured latents, the transformation law is also linear,</p>
-        <img src="./assets/images/linear-latent-rule.svg" alt="X_rot = W(·) X">
       </div>
     </section>
 
@@ -218,17 +132,11 @@
     </section>
 
     <section class="slide" aria-label="Slide 14" hidden>
-      <h2 class="slide-heading">Training</h2>
+      <h2 class="slide-heading">Take aways</h2>
       <ul class="training-list">
-        <li>We trained our mapper on encoded latent pairs on objaverse-XL dataset.
-          <ul><li>no symmetric dataset needed</li></ul>
-        </li>
-        <li>The benefit of linear assumption,
-          <ul>
-            <li>latent agnostic, mapper trained on <img class="training-inline-math" src="./assets/images/training-x-endpoint.svg" alt="x_(t=1)">, but can be applied to <img class="training-inline-math" src="./assets/images/training-x-time.svg" alt="x_t"> at any <img class="training-inline-math" src="./assets/images/training-time.svg" alt="t">, and velocity.</li>
-            <li>no need to retrain the VAE or generative flow model.</li>
-          </ul>
-        </li>
+        <li>Mapping is <strong class="mapper-green-text">linear</strong> in latents</li>
+        <li>No symmetric data needed.</li>
+        <li>No retrain of VAE or flow.</li>
       </ul>
     </section>
 
@@ -252,7 +160,7 @@
     </section>
 
     <section class="slide" aria-label="Slide 17" hidden>
-      <h2 class="slide-heading">Applicaiton: Fold Manipulation</h2>
+      <h2 class="slide-heading">Fold Manipulation</h2>
       <div class="fold-manipulation-gallery">
         <figure><div class="fold-model-view" data-fold-model="9"></div><figcaption>9 Fold</figcaption></figure>
         <figure><div class="fold-model-view" data-fold-model="10"></div><figcaption>10 Fold</figcaption></figure>
@@ -268,21 +176,16 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="Slide 18" hidden>
-      <h2 class="slide-heading">Application: Multi-Symmetry</h2>
-      <div class="multi-symmetry-gallery">
-        <div class="multi-symmetry-image">
-          <img src="./assets/images/multi-symmetry-input.webp" width="1024" height="1024" alt="转椅的输入图片">
-        </div>
-        <canvas class="multi-symmetry-views" aria-label="空间分割与 SymTRELLIS 椅子的交互三维视图"></canvas>
-        <span>Input image</span>
-        <span>Space segmentation</span>
-        <span>SymTRELLIS</span>
-      </div>
-    </section>
-
     <section class="slide closing-slide" aria-label="Slide 19" hidden>
       <h2>Thanks!</h2>
+      <!-- 头像按论文作者次序排列，照片取自各人主页。 -->
+      <ul class="coauthor-list">
+        <li><img src="./assets/images/coauthors/qimin-chen.jpg" alt="Qimin Chen 的头像"><span>Qimin Chen</span></li>
+        <li><img src="./assets/images/coauthors/qinchan-li.jpg" alt="Qinchan Li 的头像"><span>Qinchan Li</span></li>
+        <li><img src="./assets/images/coauthors/mingrui-zhao.jpg" alt="Mingrui Zhao 的头像"><span>Mingrui Zhao</span></li>
+        <li><img src="./assets/images/coauthors/kai-wang.jpg" alt="Kai Wang 的头像"><span>Kai Wang</span></li>
+        <li><img src="./assets/images/coauthors/hao-zhang.jpg" alt="Hao Zhang 的头像"><span>Hao Zhang</span></li>
+      </ul>
     </section>
 
     <script>
@@ -327,6 +230,10 @@
       const spinningTopSlide = spinningTopCanvas.closest(".slide");
       let spinningTopScene = null;
       let spinningTopLoading = null;
+      const reconstructionCanvas = document.querySelector(".reconstruction-gallery-views");
+      const reconstructionSlide = reconstructionCanvas.closest(".slide");
+      let reconstructionScene = null;
+      let reconstructionLoading = null;
       const shapeGalleryCanvas = document.querySelector(".shape-gallery-views");
       const shapeGallerySlide = shapeGalleryCanvas.closest(".slide");
       let shapeGalleryScene = null;
@@ -339,10 +246,6 @@
       const foldGallerySlide = foldGalleryCanvas.closest(".slide");
       let foldGalleryScene = null;
       let foldGalleryLoading = null;
-      const multiSymmetryCanvas = document.querySelector(".multi-symmetry-views");
-      const multiSymmetrySlide = multiSymmetryCanvas.closest(".slide");
-      let multiSymmetryScene = null;
-      let multiSymmetryLoading = null;
       const sectorGearCanvas = document.querySelector(".sector-gear-view");
       const sectorGearSlide = sectorGearCanvas.closest(".slide");
       let sectorGearScene = null;
@@ -355,12 +258,6 @@
       let mapperIntroScene = null;
       let mapperIntroLoading = null;
       let mapperIntroStage = 0;
-      const densityStarSource = document.querySelector(".density-star-source");
-      const densityStarCopies = Array.from(document.querySelectorAll(".density-star-copy"));
-      const densityStarEquation = document.querySelector(".density-star-equation");
-      const densityStarSlide = densityStarSource.closest(".slide");
-      const densityStarStep = document.querySelector("[data-symmetrize-star]");
-      let densityStarAnimations = [];
       const flowMatchingVideo = document.querySelector(".flow-matching-video");
       const flowMatchingSlide = flowMatchingVideo.closest(".slide");
       const flowMatchingStep = document.querySelector("[data-play-flow-matching]");
@@ -384,53 +281,6 @@
         });
       }
 
-      function updateDensityStar(active) {
-        if (!active) {
-          densityStarAnimations.forEach((animation) => animation.cancel());
-          densityStarAnimations = [];
-          return;
-        }
-        if (densityStarAnimations.length) return;
-
-        const moveDuration = 600;
-        const rotationDuration = 600;
-        const copyDuration = 500;
-        const turnDuration = rotationDuration + copyDuration;
-        const totalDuration = moveDuration + densityStarCopies.length * turnDuration;
-        const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
-        const pose = (x, angle) => `translate(-50%, -50%) translateX(${x}cqw) rotate(${angle}deg)`;
-        const sourceFrames = [
-          { transform: pose(0, 0), offset: 0, easing: ease },
-          { transform: pose(-25, 0), offset: moveDuration / totalDuration, easing: ease },
-        ];
-
-        densityStarCopies.forEach((copy, index) => {
-          const angle = 72 * (index + 1);
-          const turnStart = moveDuration + index * turnDuration;
-          const copyStart = turnStart + rotationDuration;
-          const copyEnd = turnStart + turnDuration;
-
-          sourceFrames.push(
-            { transform: pose(-25, angle), offset: copyStart / totalDuration },
-            { transform: pose(-25, angle), offset: copyEnd / totalDuration, easing: ease },
-          );
-
-          densityStarAnimations.push(copy.animate([
-            { transform: pose(-25, angle), opacity: 0.2 },
-            { transform: pose(25, angle), opacity: 0.2 },
-          ], { delay: copyStart, duration: copyDuration, easing: ease, fill: "forwards" }));
-        });
-
-        densityStarAnimations.push(densityStarSource.animate(sourceFrames, {
-          duration: totalDuration, fill: "forwards",
-        }));
-        densityStarAnimations.push(densityStarEquation.animate([
-          { opacity: 0 }, { opacity: 1 },
-        ], { delay: totalDuration, duration: 350, easing: "ease-out", fill: "forwards" }));
-        const startTime = document.timeline.currentTime;
-        densityStarAnimations.forEach((animation) => { animation.startTime = startTime; });
-      }
-
       function updateSectorGear(active) {
         if (!active) {
           sectorGearScene?.stop();
@@ -441,7 +291,7 @@
           return;
         }
         if (!sectorGearLoading) {
-          sectorGearLoading = import("./js/scenes/sector-gear.js")
+          sectorGearLoading = import("./js/scenes/sector-gear.js?v=original-and-sector")
             .then(({ createSectorGearScene }) => createSectorGearScene(sectorGearCanvas))
             .then((scene) => {
               sectorGearScene = scene;
@@ -497,6 +347,30 @@
         }
       }
 
+      // 第 2 页：只取第 5 页上面一行的四个原版 TRELLIS.2 模型，旋转方式相同，不画轮廓线。
+      function updateReconstructionGallery(active) {
+        if (!active) {
+          reconstructionScene?.stop();
+          return;
+        }
+        if (reconstructionScene) {
+          reconstructionScene.start();
+          return;
+        }
+        if (!reconstructionLoading) {
+          reconstructionLoading = import("./js/scenes/shape-gallery.js?v=reconstruction-row")
+            .then(({ createShapeGallery }) => createShapeGallery(reconstructionCanvas, {
+              variants: ["vanilla"], renderOutlines: false,
+            }))
+            .then((scene) => {
+              reconstructionScene = scene;
+              if (!reconstructionSlide.hidden) scene.start();
+            })
+            .catch((error) => console.error("无法加载第 2 页的 TRELLIS.2 模型", error))
+            .finally(() => { reconstructionLoading = null; });
+        }
+      }
+
       function updateShapeGallery(active) {
         if (!active) {
           shapeGalleryScene?.stop();
@@ -507,7 +381,7 @@
           return;
         }
         if (!shapeGalleryLoading) {
-          shapeGalleryLoading = import("./js/scenes/shape-gallery.js?v=compressed-pbr-final")
+          shapeGalleryLoading = import("./js/scenes/shape-gallery.js?v=reconstruction-row")
             .then(({ createShapeGallery }) => createShapeGallery(shapeGalleryCanvas))
             .then((scene) => {
               shapeGalleryScene = scene;
@@ -557,27 +431,6 @@
             })
             .catch((error) => console.error("无法加载齿轮 Fold Manipulation 模型", error))
             .finally(() => { foldGalleryLoading = null; });
-        }
-      }
-
-      function updateMultiSymmetry(active) {
-        if (!active) {
-          multiSymmetryScene?.stop();
-          return;
-        }
-        if (multiSymmetryScene) {
-          multiSymmetryScene.start();
-          return;
-        }
-        if (!multiSymmetryLoading) {
-          multiSymmetryLoading = import("./js/scenes/multi-symmetry.js?v=1")
-            .then(({ createMultiSymmetryScene }) => createMultiSymmetryScene(multiSymmetryCanvas))
-            .then((scene) => {
-              multiSymmetryScene = scene;
-              if (!multiSymmetrySlide.hidden) scene.start();
-            })
-            .catch((error) => console.error("无法加载 Multi-Symmetry 场景", error))
-            .finally(() => { multiSymmetryLoading = null; });
         }
       }
 
@@ -752,14 +605,13 @@
           step.hidden = index >= stepCount;
         });
         updateSpinningTopScene(slide.element === spinningTopSlide);
+        updateReconstructionGallery(slide.element === reconstructionSlide);
         updateShapeGallery(slide.element === shapeGallerySlide);
         updateVisualsGallery(slide.element === visualsGallerySlide);
         updateFoldGallery(slide.element === foldGallerySlide);
-        updateMultiSymmetry(slide.element === multiSymmetrySlide);
         updateSectorGear(slide.element === sectorGearSlide);
         updateDragonComparison(slide.element);
         updateMapperIntro(slide.element === mapperIntroSlide, slide.element === mapperIntroSlide ? stepCount : 0);
-        updateDensityStar(slide.element === densityStarSlide && !densityStarStep.hidden);
         updateFlowMatchingVideo(slide.element === flowMatchingSlide && !flowMatchingStep.hidden);
       }
 
